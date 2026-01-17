@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "grid-renderers"
+version = "0.1.0"
+description = "Reusable grid renderers for personal projects"
+requires-python = ">=3.8"
+
+[project.optional-dependencies]
+matplotlib = [
+    "matplotlib",
+    "PyQt5"
+]
+
+pygame = [
+    "pygame"
+]
