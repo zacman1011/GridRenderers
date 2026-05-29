@@ -4,8 +4,6 @@ from grid_renderers.renderer import Renderer
 
 
 class PygameRenderer(Renderer):
-    CELL_SIZE = 100  # pixels per grid cell
-
     def __init__(self):
         pygame.init()
         pygame.display.set_caption("Mars Rover")
@@ -24,8 +22,10 @@ class PygameRenderer(Renderer):
         grid_width = len(grid)
         grid_height = len(grid[0])
 
-        width = grid_width * self.CELL_SIZE
-        height = grid_height * self.CELL_SIZE
+        cell_size = self._cell_size(grid_width, grid_height)
+
+        width = grid_width * cell_size
+        height = grid_height * cell_size
         screen = pygame.display.set_mode((width, height))
 
         screen.fill((0, 0, 0))
@@ -33,15 +33,27 @@ class PygameRenderer(Renderer):
         for y, row in enumerate(grid):
             for x, colour in enumerate(row):
                 rect = pygame.Rect(
-                    x * self.CELL_SIZE,
-                    y * self.CELL_SIZE,
-                    self.CELL_SIZE,
-                    self.CELL_SIZE
+                    x * cell_size,
+                    y * cell_size,
+                    cell_size,
+                    cell_size
                 )
                 pygame.draw.rect(screen, colour, rect)
 
         pygame.display.flip()
         self.clock.tick(10)  # FPS limit
+
+    @staticmethod
+    def _cell_size(grid_width, grid_height) -> int:
+        size = max(grid_width, grid_height)
+        if size < 20:
+            return 100
+        elif size < 50:
+            return 50
+        elif size < 100:
+            return 20
+        else:
+            return 10
 
     def finish(self):
         running = True
