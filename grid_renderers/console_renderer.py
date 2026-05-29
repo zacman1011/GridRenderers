@@ -7,13 +7,16 @@ class ConsoleRenderer(Renderer):
         return "ConsoleRenderer"
 
     @staticmethod
-    def start():
-        print("Starting...")
-
-    @staticmethod
     def display(board):
-        print(board)
+        grid = board.to_grid()
+        output = ""
+        for row in grid:
+            row_str = ""
+            for col in row:
+                row_str += str(col)
+            output += row_str + "\n"
+        print(output)
 
     @staticmethod
     def finish():
-        print("Finished")
+        pass

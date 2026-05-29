@@ -21,19 +21,15 @@ class MatplotlibRenderer(Renderer):
     def __str__(self):
         return "MatPlotLibRenderer"
 
-    @staticmethod
-    def start():
-        pass
-
     def display(self, board):
-        arr = np.array(board.grid())
+        grid = np.array(board.to_grid())
 
         if self.im is None:
-            self.im = self.ax.imshow(arr, cmap="viridis")
+            self.im = self.ax.imshow(grid, cmap="viridis")
             self.ax.set_xticks([])
             self.ax.set_yticks([])
         else:
-            self.im.set_data(arr)
+            self.im.set_data(grid)
 
         plt.draw()
         plt.pause(0.1)

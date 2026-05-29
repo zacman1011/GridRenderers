@@ -4,30 +4,31 @@ from grid_renderers.renderer import Renderer
 
 
 class PygameRenderer(Renderer):
-    CELL_SIZE = 10  # pixels per grid cell
+    CELL_SIZE = 100  # pixels per grid cell
 
-    def __init__(self, grid_width, grid_height):
+    def __init__(self):
         pygame.init()
-        self.width = grid_width * self.CELL_SIZE
-        self.height = grid_height * self.CELL_SIZE
-        self.screen = pygame.display.set_mode((self.width, self.height))
         pygame.display.set_caption("Mars Rover")
         self.clock = pygame.time.Clock()
         self.running = True
 
     def __str__(self):
-        return f"PyGameRenderer ({self.width} x {self.height})"
+        return "PyGameRenderer"
 
-    @staticmethod
-    def start():
-        pass
-
-    def display(self, grid):
+    def display(self, board):
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 self.running = False
 
-        self.screen.fill((0, 0, 0))  # clear screen
+        grid = board.to_grid(as_tricolour=True)
+        grid_width = len(grid)
+        grid_height = len(grid[0])
+
+        width = grid_width * self.CELL_SIZE
+        height = grid_height * self.CELL_SIZE
+        screen = pygame.display.set_mode((width, height))
+
+        screen.fill((0, 0, 0))
 
         for y, row in enumerate(grid):
             for x, colour in enumerate(row):
@@ -37,11 +38,16 @@ class PygameRenderer(Renderer):
                     self.CELL_SIZE,
                     self.CELL_SIZE
                 )
-                pygame.draw.rect(self.screen, colour, rect)
+                pygame.draw.rect(screen, colour, rect)
 
         pygame.display.flip()
-        self.clock.tick(10)  # FPS limit (adjust speed)
+        self.clock.tick(10)  # FPS limit
 
-    @staticmethod
-    def finish():
+    def finish(self):
+        running = True
+        while running:
+            for event in pygame.event.get():
+                if event.type == pygame.QUIT:
+                    running = False
+            self.clock.tick(10)
         pygame.quit()
